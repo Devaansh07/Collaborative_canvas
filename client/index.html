@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Collaborative Canvas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div id="join">
+  <input id="nameInput" placeholder="Enter your name" />
+  <button id="joinBtn">Join</button>
+</div>
+
+<div id="controls" style="display:none">
+  <button id="undoBtn">Undo</button>
+  <button id="redoBtn">Redo</button>
+
+  <button id="deleteBtn" aria-label="Delete My Drawing"></button>
+
+  <div class="palette">
+    <span data-color="#000000"></span>
+    <span data-color="#f7a8c9"></span>
+    <span data-color="#ff8c7a"></span>
+    <span data-color="#8cb4ff"></span>
+    <span data-color="#a0dcb4"></span>
+    <span data-color="#c0c0c0"></span>
+    <span data-color="#e0e0e0"></span>
+  </div>
+
+  <select id="toolSelect">
+    <option value="brush">Brush</option>
+    <option value="eraser">Eraser</option>
+  </select>
+
+  <label>
+    Width
+    <input type="range" id="widthSlider" min="1" max="40" value="3">
+  </label>
+</div>
+
+
+<canvas id="drawCanvas"></canvas>
+<canvas id="cursorCanvas"></canvas>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="websocket.js"></script>
+<script src="canvas.js"></script>
+
+</body>
+</html>

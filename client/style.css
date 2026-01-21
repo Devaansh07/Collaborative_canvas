@@ -1,0 +1,152 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+
+:root {
+  --bg: #f7f8fc;
+  --panel: rgba(255,255,255,0.9);
+
+  --pink: #f7a8c9;
+  --coral: #ff8c7a;
+  --blue: #8cb4ff;
+  --green: #a0dcb4;
+  --silver: #c0c0c0;
+  --grey: #e0e0e0;
+
+  --danger: #e74c3c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg);
+  color: #222;
+}
+
+/* ---------- LOGIN (RESTORED) ---------- */
+
+#join {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  background: var(--bg);
+  z-index: 10;
+}
+
+#join input {
+  width: 260px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+  outline: none;
+}
+
+#joinBtn {
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #6c8cff, #b28dff);
+  color: white;
+}
+
+/* ---------- CONTROLS ---------- */
+
+#controls {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+  z-index: 5;
+}
+
+#controls button {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: none;
+  background: #f2f4fb;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- DELETE ICON ---------- */
+
+#deleteBtn {
+  width: 38px;
+  height: 38px;
+  background: transparent;
+  border-radius: 10px;
+  position: relative;
+}
+
+#deleteBtn::before,
+#deleteBtn::after {
+  content: "";
+  position: absolute;
+  background: var(--danger);
+}
+
+#deleteBtn::before {
+  width: 18px;
+  height: 14px;
+  border: 2px solid var(--danger);
+  border-top: none;
+  bottom: 8px;
+  left: 10px;
+}
+
+#deleteBtn::after {
+  width: 22px;
+  height: 2px;
+  top: 10px;
+  left: 8px;
+}
+
+/* ---------- COLOR PALETTE ---------- */
+
+.palette {
+  display: flex;
+  gap: 6px;
+}
+
+.palette span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.palette span[data-color="#000000"] { background: #000; }
+.palette span[data-color="#f7a8c9"] { background: var(--pink); }
+.palette span[data-color="#ff8c7a"] { background: var(--coral); }
+.palette span[data-color="#8cb4ff"] { background: var(--blue); }
+.palette span[data-color="#a0dcb4"] { background: var(--green); }
+.palette span[data-color="#c0c0c0"] { background: var(--silver); }
+.palette span[data-color="#e0e0e0"] { background: var(--grey); }
+
+/* ---------- CANVAS ---------- */
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+#drawCanvas { z-index: 1; }
+#cursorCanvas {
+  z-index: 2;
+  pointer-events: none;
+}
